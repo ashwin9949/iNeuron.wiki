@@ -57,3 +57,4 @@ if you remove the hardlink softlink turns red doesn't exist
 
 
 
+[Ramp-Up_Guide_Cloud_Essentials.pdf](https://github.com/ashwin9949/iNeuron/files/10368849/Ramp-Up_Guide_Cloud_Essentials.pdf)
