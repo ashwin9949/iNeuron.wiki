@@ -87,3 +87,119 @@ Software as a Service **provides you with a completed product that is run and ma
 With a SaaS offering you do not have to think about **how the service is maintained or how the underlying infrastructure is managed; you only need to think about how you will use that particular piece of software**. A common example of a SaaS application is **web-based email where you can send and receive email without having to manage feature additions** to the email product or maintaining the servers and operating systems that the email program is running on.
 
 [Ramp-Up_Guide_Cloud_Essentials.pdf](https://github.com/ashwin9949/iNeuron/files/10368849/Ramp-Up_Guide_Cloud_Essentials.pdf)
+
+
+
+IAM :
+Identity access management 
+
+AWS Certified Cloud Practitioner foundation --> this is fundamental foundation course
+learn the jargons
+learn the services
+
+Amazon offers more than 240 services
+
+Identity access managment  -https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html?icmpid=docs_iam_help_panel
+
+video - https://explore.skillbuilder.aws/learn/course/120/play/459/introduction-to-aws-identity-and-access-management-iam
+
+Identity - I 
+Access - A
+Management -M 
+
+if you have the idetity I can give access to anything , if those access are given properly will be seen with help of management 
+
+MFA - Multi Factor Authentication 
+Add MFA for root user - Enable multi-factor authentication (MFA) for the root user to improve security for this account.
+
+
+
+securely control individual and group access to your AWS resources 
+
+User --> IAM --> AWS resources
+
+Overview and use cases
+users have to be authenticated before accessing the AWS resources
+Users can authenticate themselves via
+a. aws cli 
+b. aws sdk's/ API 
+c. AWS management console
+
+
+IAM User --> IAM Groups  (helpful to manage permission for multiple IAM users where each member of the group will be provisioned with same permission policy)
+
+after users is autheticated they have to be authorized 
+you have to give permissions to User by creating a ploicy 
+IAM Policies are documents in JSON format used to describe the permission within AWS
+Policies define 
+1. Who/What is authorized
+2. Which tasks(s) are allowed 
+3. Which conditons need to be met before authorization 
+$. Resources to which auhtorized tasks are performed 
+
+ 
+
+Example: Your company will be mangaging multiple AWS services from different departments
+1. Creating groups for each departments (IAM Groups )
+2. Create Policy and Assign it to the Groups ( IAM Policy--> IAM Groups)
+3. Create IAM user and add them to each group of different departments ( + IAM Users )
+
+IAM users , applications and services may assume IAM roles
+IAM roles uses and IAM Policy for permissions
+
+
+An IAM role is an identity you can create that has specific permissions with credentials that are valid for short durations. 
+Roles can be assumed by entities that you trust.
+
+A role is an IAM identity that you can create in your account that has specific permissions. An IAM role has some similarities to an IAM user.
+Roles and users are both AWS identities with permissions policies that determine what the identity can and cannot do in AWS.
+ However, instead of being uniquely associated with one person, a role can be assumed by anyone who needs it. 
+ A role does not have standard long-term credentials such as a password or access keys associated with it. 
+ Instead, when you assume a role, it provides you with temporary security credentials for your role session.
+
+You can use roles to delegate access to users, applications, or services that don't normally have access to your AWS resources.
+A user who assumes the role temporarily gives up their own permission instead take the permissio of the roles
+Example: we wear many hats in order to perform differnet access
+Sometimes Admin access is needed to perform Admin related action and IAM Users assumes the role of IAM Admin and gain access to designated AWS resources
+
+
+IAM Is Global service
+Zero stage before starting any Project in AWS
+Users are your company and they can be grouped
+Groups can ony contain users and not other groups ( only dev team and not mix dev team and market team)
+But user can belong to multiple Groups
+
+
+my IAM console :https://158128894826.signin.aws.amazon.com/console
+
+Created a user --> gratned policies --> created a Group --> added user to group --> set the Group Policies --> set the user policies 
+login as IAM user whenever you login next instead of Root user in AWS Amazon Console
+
+
+Policies : 
+
+Statement --> 
+Sid --> identifier of the statmenent 
+effect --> deny/allow
+
+Principal : defines the accont/user role in which the policeis are defined 
+Actions : define the kind of policies you wish to allow deny the AWS resources
+Resources : REsources to which action is applied
+
+{
+    "Version": "2012-10-17", --> policy version 
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "directconnect:Describe*",
+                "directconnect:List*",
+                "ec2:DescribeVpnGateways",
+                "ec2:DescribeTransitGateways"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+
+
