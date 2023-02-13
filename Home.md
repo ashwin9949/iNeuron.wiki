@@ -3,7 +3,7 @@ https://aws.amazon.com/getting-started/cloud-essentials/?intClick=gsrc_navbar
 ashwin9949@gmail.com
 https://us-east-2.console.aws.amazon.com/console/home?region=us-east-2
 
-Lionode.com
+## Lionode.com
 Linode - instance
 [Ramp-Up_Guide_Cloud_Essentials.pdf](https://github.com/ashwin9949/iNeuron/files/10368848/Ramp-Up_Guide_Cloud_Essentials.pdf)
 
@@ -58,7 +58,7 @@ if you remove the hardlink softlink turns red doesn't exist
 reading material for AWS cloud  practitioner certification :
 https://explore.skillbuilder.aws/learn/course/external/view/elearning/9449/exam-prep-aws-certified-cloud-practitioner?trk=7625a020-4afb-4990-a453-69f0444e9ca5&sc_channel=el
 
-videos:
+### videos:
 1. # What is AWS ?. https://www.youtube.com/watch?v=a9__D53WsUs
 More services than any other cloud computing . Widest variety of DB , you can leverage latest technologies to innovate and expand. Server less computing - Lambda . 
 2. # Types of cloud computing:
@@ -90,7 +90,7 @@ With a SaaS offering you do not have to think about **how the service is maintai
 
 
 
-IAM :
+# IAM :
 Identity access management 
 
 AWS Certified Cloud Practitioner foundation --> this is fundamental foundation course
@@ -111,8 +111,6 @@ if you have the idetity I can give access to anything , if those access are give
 
 MFA - Multi Factor Authentication 
 Add MFA for root user - Enable multi-factor authentication (MFA) for the root user to improve security for this account.
-
-
 
 securely control individual and group access to your AWS resources 
 
@@ -137,7 +135,6 @@ Policies define
 3. Which conditons need to be met before authorization 
 $. Resources to which auhtorized tasks are performed 
 
- 
 
 Example: Your company will be mangaging multiple AWS services from different departments
 1. Creating groups for each departments (IAM Groups )
@@ -163,28 +160,28 @@ Example: we wear many hats in order to perform differnet access
 Sometimes Admin access is needed to perform Admin related action and IAM Users assumes the role of IAM Admin and gain access to designated AWS resources
 
 
-IAM Is Global service
+### IAM Is Global service
 Zero stage before starting any Project in AWS
 Users are your company and they can be grouped
 Groups can ony contain users and not other groups ( only dev team and not mix dev team and market team)
 But user can belong to multiple Groups
 
 
-my IAM console :https://158128894826.signin.aws.amazon.com/console
+### my IAM console :https://158128894826.signin.aws.amazon.com/console
 
 Created a user --> gratned policies --> created a Group --> added user to group --> set the Group Policies --> set the user policies 
 login as IAM user whenever you login next instead of Root user in AWS Amazon Console
 
 
-Policies : 
+### Policies 
 
 Statement --> 
 Sid --> identifier of the statmenent 
 effect --> deny/allow
 
-Principal : defines the accont/user role in which the policeis are defined 
-Actions : define the kind of policies you wish to allow deny the AWS resources
-Resources : REsources to which action is applied
+* Principal : defines the accont/user role in which the policeis are defined 
+* Actions : define the kind of policies you wish to allow deny the AWS resources
+* Resources : REsources to which action is applied
 
 {
     "Version": "2012-10-17", --> policy version 
@@ -201,5 +198,187 @@ Resources : REsources to which action is applied
         }
     ]
 }
+
+### IAM PDF and reading materials :
+
+* https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html?icmpid=docs_iam_console
+* https://aws.amazon.com/iam/resources/?iam-blogs.sort-by=item.additionalFields.createdDate&iam-blogs.sort-order=desc
+
+CLI :
+https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-services-iam.html
+
+
+By Default while creating an account in AWS , Root user is created . This Root user has all the access and this should be avoided to do the day to day operations. Users are created without any permissions , so they will be able to login to the AWS management console but wont be able to perform any actions. 
+
+## Create user : CAP
+
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam create-user --user-name CAP_
+{
+    "User": {
+        "Path": "/",
+        "UserName": "**CAP**",
+        "UserId": "AIDASJUJXONVJT6GM5QKB",
+        "Arn": "arn:aws:iam::158128894826:user/CAP",
+        "CreateDate": "2023-02-13T15:23:44+00:00"
+    }
+}
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-services-iam.html
+
+ARN --> Amazon resource number which has the account id 
+
+**List Groups :**
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam list-groups_
+{
+    "Groups": [
+        {
+            "Path": "/",
+            "GroupName": "avengers",
+            "GroupId": "AGPASJUJXONVFXMPLIP3L",
+            "Arn": "arn:aws:iam::158128894826:**group/avengers**",
+            "CreateDate": "2023-01-27T15:24:50+00:00"
+        }
+ 
+**List the groups and members of the group **
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam get-group --group-name **avengers**_
+_{_
+    "Users": [
+        {
+            "Path": "/",
+            "UserName": "spiderman",
+            "UserId": "AIDASJUJXONVEZY3PQIIV",
+            "Arn": "arn:aws:iam::158128894826:user/spiderman",
+            "CreateDate": "2023-02-13T08:47:45+00:00"
+        },
+        {
+            "Path": "/",
+            "UserName": "ironman",
+            "UserId": "AIDASJUJXONVMAU5EB3DC",
+            "Arn": "arn:aws:iam::158128894826:user/ironman",
+            "CreateDate": "2023-01-27T15:11:31+00:00",
+            "PasswordLastUsed": "2023-02-13T08:41:02+00:00"
+        },
+        {
+            "Path": "/",
+            "UserName": "hulk",
+            "UserId": "AIDASJUJXONVMCOAVJRKY",
+            "Arn": "arn:aws:iam::158128894826:user/hulk",
+            "CreateDate": "2023-02-13T09:26:28+00:00"
+        }
+    ],
+    "Group": {
+        "Path": "/",
+        "GroupName": "avengers",
+        "GroupId": "AGPASJUJXONVFXMPLIP3L",
+        "Arn": "arn:aws:iam::158128894826:group/avengers",
+        "CreateDate": "2023-01-27T15:24:50+00:00"
+    }
+}
+
+**Add users to specific group:**
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam add-user-to-group --user-name hulk --group-name avengers _                                                                                                  
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam add-user-to-group --user-name CAP --group-name avengers  _                                                                                                  
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam get-group --group-name avengers_
+{
+    "Users": [
+        {
+            "Path": "/",
+            "UserName": "spiderman",
+            "UserId": "AIDASJUJXONVEZY3PQIIV",
+            "Arn": "arn:aws:iam::158128894826:user/spiderman",
+            "CreateDate": "2023-02-13T08:47:45+00:00"
+        },
+        {
+            "Path": "/",
+            "UserName": "CAP",
+            "UserId": "AIDASJUJXONVJT6GM5QKB",
+            "Arn": "arn:aws:iam::158128894826:user/CAP",
+            "CreateDate": "2023-02-13T15:23:44+00:00"
+        },
+        {
+            "Path": "/",
+            "UserName": "ironman",
+            "UserId": "AIDASJUJXONVMAU5EB3DC",
+            "Arn": "arn:aws:iam::158128894826:user/ironman",
+            "CreateDate": "2023-01-27T15:11:31+00:00",
+            "PasswordLastUsed": "2023-02-13T08:41:02+00:00"
+        },
+        {
+            "Path": "/",
+            "UserName": "hulk",
+            "UserId": "AIDASJUJXONVMCOAVJRKY",
+            "Arn": "arn:aws:iam::158128894826:user/hulk",
+            "CreateDate": "2023-02-13T09:26:28+00:00"
+        }
+    ],
+    "Group": {
+        "Path": "/",
+        "GroupName": "avengers",
+        "GroupId": "AGPASJUJXONVFXMPLIP3L",
+        "Arn": "arn:aws:iam::158128894826:group/avengers",
+        "CreateDate": "2023-01-27T15:24:50+00:00"
+    }
+
+
+**Checking the policies and roles**
+
+
+NAME
+       attach-role-policy -
+
+DESCRIPTION
+       Attaches  the  specified managed policy to the specified IAM role. When
+       you attach a managed policy to a role, the managed policy becomes  part
+       of the role's permission (access) policy.
+
+[cloudshell-user@ip-10-6-178-165 ~]$ _aws iam list-roles_
+{
+    "Roles": [
+        {
+            "Path": "/aws-service-role/support.amazonaws.com/",
+            "RoleName": "AWSServiceRoleForSupport",
+            "RoleId": "AROASJUJXONVNHJOF5MJY",
+            "Arn": "arn:aws:iam::158128894826:role/aws-service-role/support.amazonaws.com/AWSServiceRoleForSupport",
+            "CreateDate": "2020-06-06T07:29:01+00:00",
+            "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                            "Service": "support.amazonaws.com"
+                        },
+                        "Action": "sts:AssumeRole"
+                    }
+                ]
+            },
+            "Description": "Enables resource access for AWS to provide billing, administrative and support services",
+            "MaxSessionDuration": 3600
+
+
+Groups--> collection of users, each user can be part of 10 groups
+them main reason to create groups is to apply **permission **to user using **policies **
+User gains **permission **applied to **group **via the **policies **
+
+## IAM Role
+An IAM Role has specific permissions
+Roles are assumed by Application, services and users
+Once the Roles are assumed , identity becomes the Role and gain role permission 
+
+Ex: Ironman can take AWS Full access role 
+
+**Policies**
+documents that define permission
+these are written in json
+There is identity based policy
+There is resource based policy 
+
+![image](https://user-images.githubusercontent.com/51076815/218514696-709a9124-6d5b-4569-9e5b-835695e7b764.png)
+![image](https://user-images.githubusercontent.com/51076815/218515071-219d4c36-7189-42aa-ab83-4739b45ba692.png)
+![image](https://user-images.githubusercontent.com/51076815/218517252-44ddcd3b-9ecf-49e1-9b18-6909906cc1d1.png)
+![image](https://user-images.githubusercontent.com/51076815/218518167-f990da34-f5b6-40d3-95d9-5ffe0633c58d.png)
+
 
 
